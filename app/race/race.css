@@ -1,0 +1,25 @@
+.apex{min-height:100svh;background:#0e1720;color:#eaf0ea;font-family:Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden;--amber:#ffbe59;--panel:#111c25;--border:#33434c}
+.apex-head,.apex-footer{padding:0 clamp(13px,3vw,38px);display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;background:#0e1720}
+.apex-head{border-bottom:1px solid var(--border)}
+.apex-back,.apex-edition,.apex-footer,.apex-label,.apex-hud,.apex-speed{font-family:ui-monospace,'Courier New',monospace}
+.apex-back{font-weight:800;color:#a9bcc4}.apex-back:hover{color:var(--amber)}
+.apex-brand{font-weight:950;font-size:clamp(15px,3.4vw,25px);letter-spacing:.16em;white-space:nowrap}
+.apex-brand span{color:var(--amber);padding:0 .22em}.apex-edition{font-size:10px;color:#a9bcc4;letter-spacing:.13em;white-space:nowrap}
+.apex-stage{width:100%;height:calc(100svh - 115px);min-height:340px;position:relative;flex:1;isolation:isolate;background:#66758c;overflow:hidden}
+.apex-canvas{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none}
+.apex-hud{position:absolute;z-index:2;top:clamp(8px,2vw,25px);left:clamp(10px,3vw,40px);right:clamp(10px,3vw,40px);display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.apex-label{font-size:11px;font-weight:800;letter-spacing:.13em;color:#bacbd4}.apex-label strong{color:var(--amber)}.apex-label span{padding:0 .5em}
+.apex-clock,.apex-speed,.apex-map{background:#0b1520dc;border:1px solid #8596a459;border-radius:6px}
+.apex-clock{padding:10px 14px;min-width:175px}.apex-clock output{font-weight:850;font-size:clamp(23px,4vw,38px);display:block;line-height:1.21}
+.apex-progress{height:3px;border-radius:2px;background:#31424c}.apex-progress i{height:100%;background:var(--amber);display:block}
+.apex-tools{display:flex;gap:6px;pointer-events:auto}.apex-tools button,.apex-footer button{border:1px solid var(--border);border-radius:4px;background:#0d1823;color:#e9f6f9;padding:8px;font-weight:bold}
+.apex-speed{position:absolute;z-index:2;bottom:24px;right:clamp(10px,3vw,40px);padding:4px 14px 6px;pointer-events:none}.apex-speed span:first-child{font-weight:900;font-size:clamp(28px,6vw,54px);letter-spacing:-.09em}.apex-speed span:nth-child(2){font-size:11px;color:var(--amber);padding-left:8px}.apex-speed b{display:block;letter-spacing:.2em;font-size:10px;color:#ffba89}
+.apex-map{pointer-events:none;position:absolute;z-index:2;left:clamp(10px,3vw,40px);bottom:24px;width:143px;padding:5px}.apex-map svg{display:block;width:100%}
+.apex-overlay{position:absolute;z-index:4;inset:0;display:grid;align-items:center;padding:clamp(16px,6vw,92px);background:linear-gradient(90deg,#0b1621dd 0%,#0b1621b1 32%,transparent 76%);pointer-events:none}
+.apex-card{width:min(540px,100%);pointer-events:auto}.apex-card i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-right:12px;box-shadow:0 0 12px #ffb747}.apex-card h1{font-style:italic;letter-spacing:-.075em;font-size:clamp(44px,9vw,117px);line-height:.85;margin:16px 0;text-shadow:0 3px 25px #17242b65}.apex-card h1 em{display:block;color:var(--amber)}.apex-card p{font-size:clamp(13px,1.8vw,17px);color:#e0eaee;margin:12px 0}
+.apex-card button{margin:7px 6px 0 0;background:var(--amber);color:#201810;border:0;border-radius:4px;padding:12px 17px;font-weight:850;min-height:44px}.apex-card button span{padding-left:30px}.apex-card .apex-alt{background:#e8eced}.apex-card .apex-best{font-size:12px;color:#bbcddd}
+.apex-count{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);z-index:3;font-size:clamp(60px,13vw,150px);font-style:italic;font-weight:900;color:var(--amber);text-shadow:0 2px 25px #132937}
+.apex-footer{border-top:1px solid var(--border);font-size:12px}.apex-keys{display:flex;gap:13px;color:#a9bcc4;flex-wrap:wrap}.apex-keys kbd{color:#eaf0ea;border:1px solid var(--border);border-radius:4px;padding:2px 4px}.apex-touch{display:none}
+@media(max-width:780px),(pointer:coarse){
+.apex-stage{height:calc(100svh - 104px)}.apex-head,.apex-footer{min-height:52px}.apex-map{bottom:85px;width:89px}.apex-speed{bottom:85px;padding:6px 8px}.apex-touch{display:flex;justify-content:space-between;position:absolute;z-index:3;left:10px;right:10px;bottom:12px;pointer-events:none}.apex-touch>div{display:flex;gap:7px}.apex-touch button{touch-action:none;pointer-events:auto;background:#0c1722dc;color:white;border:1px solid #91a7b2;border-radius:9px;min-width:49px;height:52px;padding:0 7px;font-weight:850;font-size:12px;user-select:none}.apex-touch button:active,.apex-touch div:last-child button:last-child{background:var(--amber);color:#211810}.apex-keys{display:none}}
+@media(max-width:530px){.apex-head .apex-edition{display:none}.apex-overlay{background:linear-gradient(90deg,#101923e3,#10192363)}.apex-clock{min-width:140px;padding:7px 9px}.apex-clock .apex-label{font-size:10px}.apex-card h1{font-size:clamp(44px,15vw,78px)}}
