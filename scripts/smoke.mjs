@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+const base=process.env.SMOKE_URL||'http://127.0.0.1:3000';
+const get=path=>fetch(base+path);
+assert.match(await (await get('/')).text(),/Mặc thoải mái/);
+assert.deepEqual(await (await get('/api/health')).json(),{ok:true});
+const inventory=async()=> (await (await get('/api/products')).json())[0];
+const product=await inventory();
+const size=Object.keys(product.stock).find(s=>product.stock[s]>0);
+assert.ok(size,'Requires isolated nonempty test catalog');
+const options={method:'POST', headers:{'Content-Type':'application/json','Idempotency-Key':randomUUID()},
+  body:JSON.stringify({customer:{name:'Test Shop',phone:'0901234567',address:'Địa chỉ thử nghiệm'},items:[{id:product.id,size,qty:1,price:1}]})};
+const order=await fetch(base+'/api/orders',options);
+assert.equal(order.status,201);
+const output=await order.json();
+assert.equal(output.total,product.price+25000);
+assert.deepEqual(await (await fetch(base+'/api/orders',options)).json(),output);
+assert.equal((await inventory()).stock[size],product.stock[size]-1);
+assert.equal((await get('/api/orders')).status,405);
+console.log('PASS: storefront, readiness, server pricing, retry, stock and no public orders GET');
