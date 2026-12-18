@@ -37,3 +37,7 @@ npm start
 `GET /api/health` kiểm tra app và SQLite. `npm run smoke` chạy từ host test trên **DB dùng riêng** vì sẽ tạo một đơn có dữ liệu giả. Đặt `SMOKE_URL` nếu không dùng cổng 3000.
 
 Triển khai một instance với đĩa lưu trữ bền vững, giới hạn quyền thư mục SQLite cho tài khoản chạy app và sao lưu nhất quán bằng SQLite backup (không chỉ chép file chính khi WAL đang ghi). Dùng HTTPS ngoài localhost. Trước khi bán thật: thay dữ liệu và chính sách mẫu, chốt phí giao, cấu hình rate limiting cho checkout ở reverse proxy và quản lý sao lưu/retention cho dữ liệu giao hàng. Không expose cổng chạy dev ra Internet.
+
+### Vercel
+
+Deploy nhánh master với root là thư mục repo. Cấu hình trong vercel.json build chế độ catalog: hiển thị sản phẩm mẫu, cho thử giỏ hàng, không thu thông tin nhận hàng và API không ghi đơn. Bản Node chạy trên host có ổ đĩa vẫn hỗ trợ COD bằng SQLite.

@@ -27,3 +27,13 @@ jobs:
             sleep 1
           done
           npm run smoke || { cat "$RUNNER_TEMP/shop.log"; exit 1; }
+      - name: Smoke test Vercel catalog build
+        run: |
+          SHOP_CATALOG_BUILD=1 npm run build
+          export SHOP_DB_PATH=/proc/shop-test/no-write.sqlite
+          npm start -- --hostname 127.0.0.1 --port 3188 > "$RUNNER_TEMP/catalog.log" 2>&1 &
+          for attempt in {1..30}; do
+            if curl -fsS http://127.0.0.1:3188/api/health; then break; fi
+            sleep 1
+          done
+          SMOKE_URL=http://127.0.0.1:3188 node scripts/smoke-catalog.mjs || { cat "$RUNNER_TEMP/catalog.log"; exit 1; }

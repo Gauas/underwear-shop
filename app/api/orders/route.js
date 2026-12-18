@@ -1,3 +1,4 @@
+import { catalogOnly } from '../../../lib/deployment.mjs';
 import { OrderError, store } from '../../../lib/db.mjs';
 export const runtime = 'nodejs';
 const maxBytes = 16_384;
@@ -26,6 +27,7 @@ async function readOrder(request) {
 }
 export async function POST(request) {
   const headers={'Cache-Control':'no-store'};
+  if(catalogOnly()) return Response.json({error:'Bản demo chỉ xem sản phẩm, không nhận đơn.'},{status:403,headers});
   try {
     const input=await readOrder(request);
     return Response.json(store().place(input,request.headers.get('idempotency-key')),{status:201,headers});
