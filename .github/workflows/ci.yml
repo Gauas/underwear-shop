@@ -1,0 +1,29 @@
+name: Shop CI
+on:
+  pull_request:
+  push:
+    branches: [develop, master]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Smoke test production server
+        run: |
+          export SHOP_DB_PATH="$RUNNER_TEMP/shop.sqlite"
+          npm start -- --hostname 127.0.0.1 > "$RUNNER_TEMP/shop.log" 2>&1 &
+          for attempt in {1..30}; do
+            if curl -fsS http://127.0.0.1:3000/api/health; then break; fi
+            sleep 1
+          done
+          npm run smoke || { cat "$RUNNER_TEMP/shop.log"; exit 1; }
