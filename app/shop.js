@@ -26,7 +26,7 @@ const getCart=(p)=>{try{
   const raw=JSON.parse(localStorage.getItem('lop-cart-v1')??'[]');
   return Array.isArray(raw)?raw.filter((x,i)=>x && p.some(y=>y.id===x.id)&&sizes.includes(x.size)&&Number.isInteger(x.qty)&&x.qty>0&&x.qty<=10&&raw.findIndex(y=>y?.id===x.id&&y?.size===x.size)===i).slice(0,30):[];
 }catch{return [];}};
-export default function Shop({initialProducts}) {
+export default function Shop({initialProducts,demo=false}) {
   const [products,setProducts]=useState(initialProducts), [category,setCategory]=useState('Tất cả'), [query,setQuery]=useState('');
   const [cart,setCart]=useState([]),[loaded,setLoaded]=useState(false),[panel,setPanel]=useState(null),[productId,setProductId]=useState(null),[size,setSize]=useState('');
   const [customer,setCustomer]=useState({name:'',phone:'',address:'',note:''});
@@ -49,7 +49,7 @@ export default function Shop({initialProducts}) {
   const cannotAdd=!size||count>=30||selectedQty>=Math.min(p?.stock[size]??0,10);
   async function place(e) {
     e.preventDefault();
-    if(lock.current || !cart.length) return;
+    if(demo || lock.current || !cart.length) return;
     lock.current=true;setBusy(true);setError('');
     const payload=JSON.stringify({customer,items:cart});
     try {
@@ -72,7 +72,7 @@ export default function Shop({initialProducts}) {
   const normalize=(s)=>s.toLocaleLowerCase('vi').normalize('NFD').replace(/\p{Diacritic}/gu,'').replaceAll('đ','d');
   const visible=products.filter(p=>(category==='Tất cả'||p.category===category)&&normalize(p.name+' '+p.color).includes(normalize(query.trim())));
   return <>
-    <div className="strip">Giao kín đáo · Miễn phí vận chuyển từ {money(399000)}</div>
+    <div className="strip">{demo?'Bản demo · Sản phẩm mẫu, chưa nhận đơn':<>Giao kín đáo · Miễn phí vận chuyển từ {money(399000)}</>}</div>
     <header className="wrap header"><a href="#" className="wordmark" aria-label="Lớp, trang chủ">LỚP<span>.</span></a><nav aria-label="Điều hướng"><a href="#san-pham">Sản phẩm</a><a href="#chinh-sach">Giao hàng</a></nav><button onClick={()=>{setError('');setPanel('cart');}} className="cart-button">Giỏ hàng <b>{count}</b></button></header>
     <main>
       <section className="hero wrap">
@@ -103,7 +103,7 @@ export default function Shop({initialProducts}) {
         {cart.length===0?<><p>Giỏ hàng còn trống.</p><button className="primary full" onClick={()=>setPanel(null)}>Tiếp tục xem đồ</button></>:<>
           {panel==='cart'&&<ul className="lines">{cart.map(x=>{const product=find(x.id);return <li key={x.id+x.size}><div><strong>{product.name}</strong><p>{x.size} · {money(product.price)}</p><button className="muted" onClick={()=>setQty(x.id,x.size,0)}>Xóa</button></div><div className="quantity"><button aria-label={'Giảm '+product.name+' '+x.size} onClick={()=>setQty(x.id,x.size,x.qty-1)}>−</button><span>{x.qty}</span><button aria-label={'Tăng '+product.name+' '+x.size} disabled={count>=30||x.qty>=Math.min(10,product.stock[x.size])} onClick={()=>setQty(x.id,x.size,x.qty+1)}>+</button></div></li>;})}</ul>}
           <div className="totals"><span>Tạm tính<strong>{money(subtotal)}</strong></span><span>Phí vận chuyển<strong>{shipping(subtotal)?money(shipping(subtotal)):'Miễn phí'}</strong></span><span>Tổng COD<strong>{money(subtotal+shipping(subtotal))}</strong></span></div>
-          {panel==='cart'?<button className="primary full" onClick={()=>{setError('');setPanel('checkout');}}>Đặt hàng COD <span>→</span></button>:<form onSubmit={place}>
+          {demo?<p role="status">Bản demo cho thử giỏ hàng, không nhận đơn.</p>:panel==='cart'?<button className="primary full" onClick={()=>{setError('');setPanel('checkout');}}>Đặt hàng COD <span>→</span></button>:<form onSubmit={place}>
             <fieldset disabled={busy} className="checkout-fields">
             <label>Họ và tên<input autoComplete="name" required minLength="2" maxLength="80" value={customer.name} onChange={e=>setCustomer({...customer,name:e.target.value})}/></label>
             <label>Số điện thoại<input type="tel" autoComplete="tel" required maxLength="24" value={customer.phone} onChange={e=>setCustomer({...customer,phone:e.target.value})}/></label>

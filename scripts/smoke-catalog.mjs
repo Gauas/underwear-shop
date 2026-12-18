@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+const origin=process.env.SMOKE_URL || 'http://127.0.0.1:3000';
+const page=await fetch(origin);
+assert.equal(page.status,200);
+assert.match(await page.text(),/Bản demo · Sản phẩm mẫu, chưa nhận đơn/);
+const health=await fetch(origin+'/api/health');
+assert.deepEqual(await health.json(),{ok:true,mode:'catalog'});
+const products=await fetch(origin+'/api/products');
+assert.equal(products.status,200);
+assert.equal((await products.json()).length,6);
+const orders=await fetch(origin+'/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+assert.equal(orders.status,403);
+console.log('PASS: catalog-only homepage and six products; ordering blocked');
